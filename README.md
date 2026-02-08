@@ -6,7 +6,7 @@ Made with 🧡 by [Web Reactiva](https://webreactiva.com)
 
 ![Portfolio Screenshot](./screenshot.png)
 
-## Quick Start
+## Quick Start.
 
 ```bash
 npm install
