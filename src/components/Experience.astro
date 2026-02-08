@@ -1,0 +1,65 @@
+---
+import { useTranslations, type Lang } from '../i18n/translations';
+import profile from '../content/profile.json';
+
+interface Props {
+  lang?: Lang;
+}
+
+const currentLang = Astro.props.lang || 'es';
+const t = useTranslations(currentLang);
+---
+
+<!-- Experience — editorial timeline with left dates, right content -->
+<section id="experience" class="py-24 md:py-32 px-6 bg-surface-100/50 dark:bg-surface-900/50">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="animate-fade-up flex items-center gap-4 mb-6">
+      <span class="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400" style="letter-spacing: 0.15em;">
+        {t('experience.label')}
+      </span>
+      <div class="flex-1 h-px bg-surface-200 dark:bg-surface-800"></div>
+    </div>
+
+    <h2 class="animate-fade-up delay-100 font-display text-3xl sm:text-4xl font-bold text-surface-900 dark:text-surface-50 mb-16">
+      {t('experience.title')}
+    </h2>
+
+    <!-- Timeline entries -->
+    <div class="space-y-0">
+      {profile.experience.map((exp, i) => (
+        <article class={`animate-fade-up group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 ${i > 0 ? 'border-t border-surface-200 dark:border-surface-800' : ''}`} style={`animation-delay: ${0.15 + i * 0.1}s`}>
+          <!-- Left: Date + Duration -->
+          <div class="md:col-span-3">
+            <span class="block text-sm text-surface-400 dark:text-surface-500 font-mono">
+              {exp.period.replace('present', t('experience.current'))}
+            </span>
+            <span class="block text-xs text-surface-400 dark:text-surface-600 mt-1">
+              {exp.duration[currentLang]}
+            </span>
+          </div>
+
+          <!-- Right: Company, Role, Description -->
+          <div class="md:col-span-9">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
+              <h3 class="font-display text-xl font-semibold text-surface-900 dark:text-surface-50 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                {exp.company}
+              </h3>
+              {exp.current && (
+                <span class="px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded">
+                  {t('experience.current')}
+                </span>
+              )}
+            </div>
+            <p class="text-sm font-medium text-primary-600 dark:text-primary-400 mb-3 italic">
+              {exp.role[currentLang]}
+            </p>
+            <p class="text-surface-600 dark:text-surface-300 leading-relaxed max-w-2xl">
+              {exp.description[currentLang]}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

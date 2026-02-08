@@ -1,0 +1,52 @@
+---
+import { useTranslations, type Lang } from '../i18n/translations';
+import profile from '../content/profile.json';
+
+interface Props {
+  lang?: Lang;
+}
+
+const currentLang = Astro.props.lang || 'es';
+const t = useTranslations(currentLang);
+---
+
+<!-- Education — clean editorial list -->
+<section id="education" class="py-24 md:py-32 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <div class="animate-fade-up flex items-center gap-4 mb-6">
+      <span class="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400" style="letter-spacing: 0.15em;">
+        {t('education.label')}
+      </span>
+      <div class="flex-1 h-px bg-surface-200 dark:bg-surface-800"></div>
+    </div>
+
+    <h2 class="animate-fade-up delay-100 font-display text-3xl sm:text-4xl font-bold text-surface-900 dark:text-surface-50 mb-16">
+      {t('education.title')}
+    </h2>
+
+    <!-- Education entries — two-column like experience -->
+    <div class="space-y-0">
+      {profile.education.map((edu, i) => (
+        <article class={`animate-fade-up grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 ${i > 0 ? 'border-t border-surface-200 dark:border-surface-800' : ''}`} style={`animation-delay: ${0.15 + i * 0.1}s`}>
+          <!-- Left: Period -->
+          <div class="md:col-span-3">
+            <span class="text-sm text-surface-400 dark:text-surface-500 font-mono">
+              {edu.period}
+            </span>
+          </div>
+
+          <!-- Right: Institution + Degree -->
+          <div class="md:col-span-9">
+            <h3 class="font-display text-lg font-semibold text-surface-900 dark:text-surface-50">
+              {edu.institution}
+            </h3>
+            <p class="text-sm text-surface-600 dark:text-surface-300 mt-1 italic">
+              {edu.degree[currentLang]}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

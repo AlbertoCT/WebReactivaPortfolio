@@ -1,0 +1,78 @@
+---
+import { useTranslations, type Lang } from '../i18n/translations';
+import profile from '../content/profile.json';
+
+interface Props {
+  lang?: Lang;
+}
+
+const currentLang = Astro.props.lang || 'es';
+const t = useTranslations(currentLang);
+---
+
+<!-- Editorial hero — large serif headline, two-column layout at bottom -->
+<section class="min-h-screen flex flex-col justify-center pt-16 px-6">
+  <div class="max-w-6xl mx-auto w-full">
+    <!-- Availability badge -->
+    <div class="animate-fade-up mb-8">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-primary-700 dark:text-primary-300 border border-primary-300 dark:border-primary-700 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse"></span>
+        {profile.badge[currentLang]}
+      </span>
+    </div>
+
+    <!-- Main headline — large serif, editorial feel -->
+    <h1 class="animate-fade-up delay-100 font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-surface-900 dark:text-surface-50 leading-[1.05] tracking-tight mb-6">
+      {profile.name.split(' ').slice(0, 2).join(' ')}
+      <br />
+      <span class="text-primary-600 dark:text-primary-400">{profile.name.split(' ').slice(2).join(' ')}</span>
+    </h1>
+
+    <!-- Two-column: tagline left, description right -->
+    <div class="animate-fade-up delay-200 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mt-12 md:mt-16">
+      <!-- Left column — role + tagline -->
+      <div>
+        <p class="font-display text-xl sm:text-2xl text-surface-700 dark:text-surface-300 italic leading-relaxed">
+          {profile.headline[currentLang]}
+        </p>
+        <p class="mt-4 text-surface-500 dark:text-surface-400 leading-relaxed max-w-md">
+          {profile.subheadline[currentLang]}
+        </p>
+      </div>
+
+      <!-- Right column — description + CTAs -->
+      <div>
+        <p class="text-surface-600 dark:text-surface-300 leading-relaxed">
+          {profile.heroDescription[currentLang]}
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium text-sm rounded transition-colors"
+          >
+            {t('hero.cta.contact')}
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="#experience"
+            class="inline-flex items-center gap-2 px-6 py-3 border border-surface-300 dark:border-surface-600 text-surface-700 dark:text-surface-300 hover:border-primary-400 dark:hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 font-medium text-sm rounded transition-colors"
+          >
+            {t('hero.cta.projects')}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location footnote -->
+    <div class="animate-fade-up delay-300 mt-16 md:mt-24 flex items-center gap-3 text-sm text-surface-400 dark:text-surface-500">
+      <div class="w-12 h-px bg-surface-300 dark:bg-surface-700"></div>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      {profile.location}
+    </div>
+  </div>
+</section>

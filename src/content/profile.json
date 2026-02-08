@@ -1,0 +1,208 @@
+{
+  "name": "Alberto Chesa Tierz",
+  "email": "alberto.chesa.tierz@gmail.com",
+  "phone": "696168541",
+  "badge": {
+    "es": "Disponible para nuevos retos",
+    "en": "Open to new challenges"
+  },
+  "headline": {
+    "es": "Analista de Software",
+    "en": "Software Analyst"
+  },
+  "subheadline": {
+    "es": "Conecto negocio y tecnología para transformar requerimientos en valor real",
+    "en": "I bridge business and technology to turn requirements into real value"
+  },
+  "heroDescription": {
+    "es": "Analista de negocio con más de 15 años de experiencia en el sector tecnológico. Especializado en proyectos internacionales, transformo requerimientos complejos en soluciones que los equipos de desarrollo pueden implementar con claridad.",
+    "en": "Business analyst with over 15 years of experience in the tech sector. Specialized in international projects, I transform complex requirements into solutions that development teams can implement with clarity."
+  },
+  "aboutTitle": {
+    "es": "Donde convergen negocio y código",
+    "en": "Where business meets code"
+  },
+  "bio": {
+    "es": "Mi carrera ha recorrido un camino poco convencional: comencé como desarrollador web, pasé por la programación senior y la gestión de equipos, hasta encontrar mi lugar como analista de negocio. Esa trayectoria me permite hablar con fluidez tanto el lenguaje técnico como el de negocio. Actualmente trabajo en Deloitte España en un proyecto internacional, donde colaboro con equipos multidisciplinares distribuidos por varios países. Mi día a día consiste en recopilar y analizar requerimientos funcionales y convertirlos en historias de usuario claras y accionables. Creo firmemente que el mejor software nace cuando alguien se asegura de que negocio y desarrollo se entienden perfectamente.",
+    "en": "My career has taken an unconventional path: I started as a web developer, moved through senior programming and team management, until I found my place as a business analyst. That journey allows me to speak fluently in both technical and business language. I currently work at Deloitte Spain on an international project, collaborating with multidisciplinary teams distributed across several countries. My day-to-day consists of gathering and analyzing functional requirements and converting them into clear, actionable user stories. I firmly believe the best software is born when someone ensures that business and development understand each other perfectly."
+  },
+  "description": {
+    "es": "Portfolio de Alberto Chesa Tierz — Analista de Software Senior con más de 15 años de experiencia conectando negocio y tecnología.",
+    "en": "Portfolio of Alberto Chesa Tierz — Senior Software Analyst with over 15 years bridging business and technology."
+  },
+  "location": "Huesca, Aragón, España",
+  "avatar": "https://avatars.githubusercontent.com/u/6014452?v=4",
+  "github": {
+    "username": "AlbertoCT",
+    "url": "https://github.com/AlbertoCT",
+    "publicRepos": 9,
+    "followers": 9
+  },
+  "linkedin": "https://www.linkedin.com/in/albertochesa",
+  "experience": [
+    {
+      "company": "Deloitte España",
+      "role": {
+        "es": "Senior Delivery Consultant",
+        "en": "Senior Delivery Consultant"
+      },
+      "period": "2018-12 - present",
+      "duration": {
+        "es": "+6 años",
+        "en": "6+ years"
+      },
+      "current": true,
+      "description": {
+        "es": "Business Analyst en proyecto internacional con equipos multidisciplinares. Análisis de requerimientos funcionales y transformación en historias de usuario. Previamente: gestión de proyectos para la consejería de educación de Aragón y desarrollo SharePoint para el Ministerio de Trabajo de Abu Dhabi.",
+        "en": "Business Analyst in international project with multidisciplinary teams. Functional requirements analysis and transformation into user stories. Previously: project management for the Aragón education council and SharePoint development for Abu Dhabi's Ministry of Labour."
+      }
+    },
+    {
+      "company": "Hiberus Tecnología",
+      "role": {
+        "es": "Analista Programador",
+        "en": "Analyst Developer"
+      },
+      "period": "2017-08 - 2018-12",
+      "duration": {
+        "es": "1 año 5 meses",
+        "en": "1 year 5 months"
+      },
+      "current": false,
+      "description": {
+        "es": "Desarrollo de aplicación para la gestión interna de hospitales y centros de salud de la Mutua de Accidentes de Zaragoza (MAZ).",
+        "en": "Development of internal management application for hospitals and health centers of Mutua de Accidentes de Zaragoza (MAZ)."
+      }
+    },
+    {
+      "company": "ALC Informática",
+      "role": {
+        "es": "Responsable Dpto. Desarrollo / Programador Senior",
+        "en": "Dev Department Lead / Senior Developer"
+      },
+      "period": "2012-05 - 2017-08",
+      "duration": {
+        "es": "5 años 4 meses",
+        "en": "5 years 4 months"
+      },
+      "current": false,
+      "description": {
+        "es": "Gestión del departamento de desarrollo. Plataforma web para eventos retail a nivel nacional. CMS para las tiendas Intersport España.",
+        "en": "Development department management. National-level retail event web platform. CMS for Intersport Spain stores."
+      }
+    },
+    {
+      "company": "Webdreams",
+      "role": {
+        "es": "Programador Web",
+        "en": "Web Developer"
+      },
+      "period": "2008-04 - 2012-04",
+      "duration": {
+        "es": "4 años",
+        "en": "4 years"
+      },
+      "current": false,
+      "description": {
+        "es": "Desarrollo de aplicaciones web, CMS y pasarelas de pago.",
+        "en": "Web application development, CMS, and payment gateways."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "name": "International Business Analysis",
+      "description": {
+        "es": "Proyecto internacional en Deloitte con equipos distribuidos por múltiples países. Análisis de requerimientos funcionales y creación de historias de usuario para equipos de desarrollo.",
+        "en": "International project at Deloitte with distributed teams across multiple countries. Functional requirements analysis and user story creation for development teams."
+      },
+      "skills": ["Business Analysis", "Scrum", "User Stories", "Jira"],
+      "period": "2018-12 - present"
+    },
+    {
+      "name": "Educación Aragón — COVID Response",
+      "description": {
+        "es": "Herramientas digitales para la consejería de educación de Aragón, facilitando trámites online durante la crisis del COVID-19. Gestión de proyectos, atención al cliente y desarrollo.",
+        "en": "Digital tools for Aragón's education council, enabling online procedures during the COVID-19 crisis. Project management, client support, and development."
+      },
+      "skills": ["Project Management", ".NET", "Client Relations"],
+      "period": "2020 - 2021"
+    },
+    {
+      "name": "SharePoint — Abu Dhabi Ministry",
+      "description": {
+        "es": "Plataforma de gestión para empleados del Ministerio de Trabajo de Abu Dhabi basada en SharePoint.",
+        "en": "Employee management platform for Abu Dhabi's Ministry of Labour built on SharePoint."
+      },
+      "skills": ["SharePoint", "Microsoft 365", "International"],
+      "period": "2019 - 2020"
+    },
+    {
+      "name": "Healthcare Management — MAZ",
+      "description": {
+        "es": "Aplicación de gestión interna para hospitales y centros de salud de la Mutua de Accidentes de Zaragoza.",
+        "en": "Internal management application for hospitals and health centers of Mutua de Accidentes de Zaragoza."
+      },
+      "skills": [".NET", "SQL Server", "Healthcare"],
+      "period": "2017 - 2018"
+    },
+    {
+      "name": "Intersport CMS",
+      "description": {
+        "es": "CMS para la gestión de tiendas físicas del grupo Intersport a nivel nacional. Migración tecnológica de la plataforma anterior.",
+        "en": "CMS for managing Intersport physical stores nationwide. Technology migration from previous platform."
+      },
+      "skills": ["CMS", "Microsoft", "Retail"],
+      "period": "2012 - 2016"
+    }
+  ],
+  "skills": {
+    "analysis": ["Business Analysis", "Requirements Engineering", "User Stories", "Functional Specs"],
+    "methodologies": ["Scrum", "Agile", "Kanban", "Project Management"],
+    "technical": [".NET", "C#", "SharePoint", "SQL Server", "Web Development"],
+    "tools": ["Jira", "Azure DevOps", "Confluence", "Microsoft 365"]
+  },
+  "education": [
+    {
+      "institution": "Universitat Oberta de Catalunya",
+      "degree": {
+        "es": "Grado en Ingeniería Informática",
+        "en": "Bachelor's in Computer Engineering"
+      },
+      "period": "2023"
+    },
+    {
+      "institution": "Universidad de Zaragoza",
+      "degree": {
+        "es": "Ingeniería Técnica en Informática de Sistemas",
+        "en": "Technical Engineering in Computer Systems"
+      },
+      "period": "2000 - 2005"
+    },
+    {
+      "institution": "IES Sierra Guara",
+      "degree": {
+        "es": "Técnico Superior en Desarrollo de Aplicaciones Informáticas",
+        "en": "Higher Technician in Application Development"
+      },
+      "period": "2006 - 2008"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Professional Scrum Product Owner I (PSPO I)",
+      "issuer": "Scrum.org",
+      "date": ""
+    }
+  ],
+  "languages": [
+    {
+      "name": { "es": "Español", "en": "Spanish" },
+      "level": { "es": "Nativo", "en": "Native" }
+    },
+    {
+      "name": { "es": "Inglés", "en": "English" },
+      "level": { "es": "Profesional completo", "en": "Full Professional" }
+    }
+  ]
+}
