@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection, render } from 'astro:content';
+import profile from '../../content/profile.json';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blogEs', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const lang = 'es' as const;
+---
+
+<Layout
+  title={`${post.data.title} — Blog | ${profile.name}`}
+  description={post.data.description}
+  lang={lang}
+  canonical={`/blog/${post.slug}/`}
+>
+  <Header lang={lang} />
+  <main class="pt-28 pb-20 px-6">
+    <article class="max-w-3xl mx-auto">
+      <p class="text-xs text-surface-500 dark:text-surface-400 mb-3">{post.data.pubDate.toLocaleDateString('es-ES')}</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-surface-900 dark:text-surface-50 mb-4">{post.data.title}</h1>
+      <p class="text-lg text-surface-600 dark:text-surface-300 mb-10">{post.data.description}</p>
+
+      <div class="prose max-w-none">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</Layout>

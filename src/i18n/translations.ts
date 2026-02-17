@@ -9,6 +9,7 @@ export const defaultLang = siteConfig.defaultLang;
 
 export const ui = {
   es: {
+    'nav.blog': 'Blog',
     'nav.about': 'Sobre mí',
     'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
@@ -51,6 +52,7 @@ export const ui = {
     'footer.and': 'y',
   },
   en: {
+    'nav.blog': 'Blog',
     'nav.about': 'About',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',

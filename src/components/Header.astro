@@ -13,12 +13,20 @@ const otherLang = currentLang === siteConfig.defaultLang
   : siteConfig.defaultLang;
 const otherLangPath = otherLang === siteConfig.defaultLang ? '/' : `/${otherLang}`;
 
+const homePath = currentLang === siteConfig.defaultLang ? '/' : `/${currentLang}/`;
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const normalizedHomePath = homePath.replace(/\/+$/, '') || '/';
+const isHomePage = normalizedPath === normalizedHomePath;
+const sectionPath = (sectionId: string) => (isHomePage ? `#${sectionId}` : `${homePath}#${sectionId}`);
+const blogPath = currentLang === siteConfig.defaultLang ? '/blog/' : `/${currentLang}/blog/`;
+
 const navItems = [
-  { href: '#about', label: t('nav.about') },
-  { href: '#experience', label: t('nav.experience') },
-  { href: '#projects', label: t('nav.projects') },
-  { href: '#skills', label: t('nav.skills') },
-  { href: '#contact', label: t('nav.contact') },
+  { href: blogPath, label: t('nav.blog') },
+  { href: sectionPath('about'), label: t('nav.about') },
+  { href: sectionPath('experience'), label: t('nav.experience') },
+  { href: sectionPath('projects'), label: t('nav.projects') },
+  { href: sectionPath('skills'), label: t('nav.skills') },
+  { href: sectionPath('contact'), label: t('nav.contact') },
 ];
 ---
 

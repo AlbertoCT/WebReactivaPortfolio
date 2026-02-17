@@ -147,6 +147,51 @@ body {
   background: linear-gradient(to right, transparent, var(--color-surface-700), transparent);
 }
 
+.prose {
+  color: var(--color-surface-700);
+  line-height: 1.75;
+}
+
+.dark .prose {
+  color: var(--color-surface-300);
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  color: var(--color-surface-900);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4 {
+  color: var(--color-surface-50);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 1rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+
+.prose a {
+  color: var(--color-primary-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .prose a {
+  color: var(--color-primary-400);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
