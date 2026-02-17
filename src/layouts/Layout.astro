@@ -1,14 +1,60 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { siteConfig } from '../config';
+import profile from '../content/profile.json';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
   lang?: 'es' | 'en';
+  canonical?: string;
+  ogImage?: string;
 }
 
-const { title, description = '', lang = 'es' } = Astro.props;
+const { title, description = '', lang = 'es', canonical, ogImage } = Astro.props;
+
+const baseUrl = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, baseUrl).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, baseUrl).toString() : undefined;
+const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
+const ogAlternateLocale = lang === 'es' ? 'en_US' : 'es_ES';
+
+let defaultLangPath = Astro.url.pathname;
+const secondaryLangPrefix = `/${siteConfig.secondaryLang}`;
+
+if (defaultLangPath === secondaryLangPrefix || defaultLangPath === `${secondaryLangPrefix}/`) {
+  defaultLangPath = '/';
+} else if (defaultLangPath.startsWith(`${secondaryLangPrefix}/`)) {
+  defaultLangPath = defaultLangPath.slice(secondaryLangPrefix.length);
+}
+
+if (!defaultLangPath.startsWith('/')) {
+  defaultLangPath = `/${defaultLangPath}`;
+}
+
+const secondaryLangPath = defaultLangPath === '/'
+  ? `${secondaryLangPrefix}/`
+  : `${secondaryLangPrefix}${defaultLangPath}`;
+
+const defaultLangUrl = new URL(defaultLangPath, baseUrl).toString();
+const secondaryLangUrl = new URL(secondaryLangPath, baseUrl).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.headline[lang],
+  description: profile.description[lang],
+  image: profile.avatar,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phone,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.location,
+  },
+  sameAs: [profile.linkedin, profile.github.url].filter(Boolean),
+};
 ---
 
 <!doctype html>
@@ -17,6 +63,28 @@ const { title, description = '', lang = 'es' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAlternateLocale} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <link rel="alternate" hreflang={siteConfig.defaultLang} href={defaultLangUrl} />
+    <link rel="alternate" hreflang={siteConfig.secondaryLang} href={secondaryLangUrl} />
+    <link rel="alternate" hreflang="x-default" href={defaultLangUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
 

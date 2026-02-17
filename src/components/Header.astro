@@ -72,6 +72,8 @@ const navItems = [
         id="mobile-menu-btn"
         class="md:hidden p-2 text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-surface-100 transition-colors"
         aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
           <path d="M4 6h16M4 12h16M4 18h16" />
@@ -99,6 +101,9 @@ const navItems = [
 <script is:inline>
   document.addEventListener('click', function(e) {
     var target = e.target;
+    var menu = document.getElementById('mobile-menu');
+    var menuButton = document.getElementById('mobile-menu-btn');
+
     var themeBtn = target.closest('#theme-toggle');
     if (themeBtn) {
       var isDark = document.documentElement.classList.toggle('dark');
@@ -108,15 +113,19 @@ const navItems = [
 
     var menuBtn = target.closest('#mobile-menu-btn');
     if (menuBtn) {
-      var menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.toggle('hidden');
+      if (menu && menuButton) {
+        menu.classList.toggle('hidden');
+        menuButton.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+      }
       return;
     }
 
     var mobileLink = target.closest('.mobile-nav-link');
     if (mobileLink) {
-      var menu = document.getElementById('mobile-menu');
-      if (menu) menu.classList.add('hidden');
+      if (menu && menuButton) {
+        menu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
     }
   });
 </script>
