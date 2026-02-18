@@ -8,6 +8,8 @@ interface Props {
 
 const currentLang = Astro.props.lang || 'es';
 const t = useTranslations(currentLang);
+const projects = profile.projects;
+const projectFilters = Array.from(new Set(projects.flatMap((project) => project.skills))).sort((a, b) => a.localeCompare(b));
 ---
 
 <!-- Projects — editorial card grid with refined borders -->
@@ -25,10 +27,38 @@ const t = useTranslations(currentLang);
       {t('projects.title')}
     </h2>
 
+    <div class="animate-fade-up delay-150 mb-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-surface-500 dark:text-surface-400 mb-4" style="letter-spacing: 0.12em;">
+        {t('projects.filters.label')}
+      </p>
+      <div class="flex flex-wrap gap-2" data-project-filters>
+        <button
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          class="project-filter-btn px-3 py-1.5 text-xs font-medium uppercase tracking-wider rounded border border-primary-600 bg-primary-600 text-white transition-colors"
+        >
+          {t('projects.filters.all')}
+        </button>
+        {projectFilters.map((filter) => (
+          <button
+            type="button"
+            data-filter={filter}
+            aria-pressed="false"
+            class="project-filter-btn px-3 py-1.5 text-xs font-medium uppercase tracking-wider rounded border border-surface-300 dark:border-surface-600 text-surface-600 dark:text-surface-300 hover:border-primary-400 dark:hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+    </div>
+
     <!-- Two-column editorial grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-surface-200 dark:bg-surface-800 border border-surface-200 dark:border-surface-800">
-      {profile.projects.map((project, i) => (
+      {projects.map((project, i) => (
         <article
+          data-project-card
+          data-skills={project.skills.map((skill) => skill.toLowerCase()).join('|')}
           class={`animate-fade-up bg-surface-50 dark:bg-surface-950 p-8 md:p-10 flex flex-col group hover:bg-surface-100/50 dark:hover:bg-surface-900/50 transition-colors`}
           style={`animation-delay: ${0.15 + i * 0.1}s`}
         >
@@ -62,11 +92,91 @@ const t = useTranslations(currentLang);
           </div>
         </article>
       ))}
-
-      {/* Fill empty cell if odd number */}
-      {profile.projects.length % 2 !== 0 && (
-        <div class="hidden md:block bg-surface-50 dark:bg-surface-950"></div>
-      )}
     </div>
+
+    <p data-projects-empty class="hidden mt-6 text-sm text-surface-500 dark:text-surface-400">
+      {t('projects.filters.empty')}
+    </p>
   </div>
 </section>
+
+<script>
+  function initProjectFilters() {
+    const sections = document.querySelectorAll('section#projects');
+
+    sections.forEach((section) => {
+      if (!(section instanceof HTMLElement) || section.dataset.filtersInitialized === 'true') {
+        return;
+      }
+
+      const buttons = section.querySelectorAll('.project-filter-btn');
+      const cards = section.querySelectorAll('[data-project-card]');
+      const emptyState = section.querySelector('[data-projects-empty]');
+
+      if (buttons.length === 0 || cards.length === 0) {
+        return;
+      }
+
+      const setButtonState = (activeFilter) => {
+        buttons.forEach((button) => {
+          if (!(button instanceof HTMLButtonElement)) {
+            return;
+          }
+
+          const isActive = button.dataset.filter === activeFilter;
+
+          button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          button.classList.toggle('border-primary-600', isActive);
+          button.classList.toggle('bg-primary-600', isActive);
+          button.classList.toggle('text-white', isActive);
+          button.classList.toggle('border-surface-300', !isActive);
+          button.classList.toggle('dark:border-surface-600', !isActive);
+          button.classList.toggle('text-surface-600', !isActive);
+          button.classList.toggle('dark:text-surface-300', !isActive);
+        });
+      };
+
+      const applyFilter = (filter) => {
+        const normalizedFilter = filter.toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          if (!(card instanceof HTMLElement)) {
+            return;
+          }
+
+          const skills = (card.dataset.skills || '').split('|');
+          const shouldShow = normalizedFilter === 'all' || skills.includes(normalizedFilter);
+
+          card.classList.toggle('hidden', !shouldShow);
+
+          if (shouldShow) {
+            visibleCount += 1;
+          }
+        });
+
+        if (emptyState instanceof HTMLElement) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        setButtonState(filter);
+      };
+
+      buttons.forEach((button) => {
+        if (!(button instanceof HTMLButtonElement)) {
+          return;
+        }
+
+        button.addEventListener('click', () => {
+          applyFilter(button.dataset.filter || 'all');
+        });
+      });
+
+      section.dataset.filtersInitialized = 'true';
+      applyFilter('all');
+    });
+  }
+
+  document.addEventListener('astro:page-load', initProjectFilters);
+  initProjectFilters();
+</script>

@@ -39,6 +39,10 @@
     "followers": 9
   },
   "linkedin": "https://www.linkedin.com/in/albertochesa",
+  "cv": {
+    "es": "/cv/alberto-chesa-cv-es.pdf",
+    "en": "/cv/alberto-chesa-cv-en.pdf"
+  },
   "experience": [
     {
       "company": "Deloitte España",

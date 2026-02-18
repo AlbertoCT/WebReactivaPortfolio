@@ -32,6 +32,9 @@ export const ui = {
     'projects.label': 'Proyectos',
     'projects.title': 'Proyectos destacados',
     'projects.view': 'Ver proyecto',
+    'projects.filters.label': 'Filtrar por tecnología',
+    'projects.filters.all': 'Todos',
+    'projects.filters.empty': 'No hay proyectos para este filtro.',
 
     'skills.label': 'Expertise',
     'skills.title': 'Competencias',
@@ -46,6 +49,9 @@ export const ui = {
     'contact.label': 'Contacto',
     'contact.title': '¿Conectamos?',
     'contact.description': 'Si buscas a alguien que entienda ambos mundos — negocio y tecnología — estaré encantado de hablar contigo.',
+    'contact.cv.download': 'Descargar CV',
+    'contact.cv.es': 'CV en Español',
+    'contact.cv.en': 'CV in English',
 
     'footer.rights': 'Todos los derechos reservados.',
     'footer.made': 'Hecho con',
@@ -75,6 +81,9 @@ export const ui = {
     'projects.label': 'Projects',
     'projects.title': 'Featured projects',
     'projects.view': 'View project',
+    'projects.filters.label': 'Filter by technology',
+    'projects.filters.all': 'All',
+    'projects.filters.empty': 'No projects found for this filter.',
 
     'skills.label': 'Expertise',
     'skills.title': 'Competencies',
@@ -89,6 +98,9 @@ export const ui = {
     'contact.label': 'Contact',
     'contact.title': 'Shall we connect?',
     'contact.description': "If you're looking for someone who understands both worlds — business and technology — I'd love to hear from you.",
+    'contact.cv.download': 'Download CV',
+    'contact.cv.es': 'Spanish CV',
+    'contact.cv.en': 'English CV',
 
     'footer.rights': 'All rights reserved.',
     'footer.made': 'Made with',
